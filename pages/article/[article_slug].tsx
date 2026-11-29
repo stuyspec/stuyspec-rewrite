@@ -62,6 +62,8 @@ function Article(props: Props) {
 
   const isAdvertisingAllowed: boolean = section_id != 2 && section_id != 4; // forbid ads on Opinions and Humor as per charter
 
+  const tags_slug = tags.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); // make slug clean
+
   return (
     <div>
       <Head>
@@ -93,7 +95,8 @@ function Article(props: Props) {
         )}
 
         <article id={styles.article}>
-          {tags != null && (<h4 id={styles.tags}>{tags}</h4>)}
+          {tags != null && (<h4 id={styles.tags}><a href={`/tags/${tags_slug}`}>
+          {tags}</a></h4>)}
           <p id={styles.section} className="discrete-link">
             <Link
               href={

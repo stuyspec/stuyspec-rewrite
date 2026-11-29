@@ -20,6 +20,7 @@ function CenterArticle(props: {
 	display_department?: boolean;
 }) {
 	const article = props.article;
+	const tags_slug = String(article.tags).trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); // make slug clean
 	return (
 		<div className={styles.article} key={String(article._id)}>
 			{props.display_image && article.cover_image ? (
@@ -96,7 +97,8 @@ function CenterArticle(props: {
     				</span>
   				) : <span id={styles.month_year}>{article.volume + 1909}{"-"}{article.volume + 1910}</span>; // if ISOdate does not exist
 			})()}
-			{article.tags != null && (<p id={styles.tags}>{article.tags}</p>)}
+			{article.tags != null && (<p id={styles.tags}><a href={`/tags/${tags_slug}`}>
+          {article.tags}</a></p>)}
 		</div>
 	);
 }
