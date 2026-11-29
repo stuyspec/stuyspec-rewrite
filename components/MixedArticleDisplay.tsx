@@ -96,6 +96,7 @@ function CenterArticle(props: {
     				</span>
   				) : <span id={styles.month_year}>{article.volume + 1909}{"-"}{article.volume + 1910}</span>; // if ISOdate does not exist
 			})()}
+			{article.tags != null && (<p id={styles.tags}>{article.tags}</p>)}
 		</div>
 	);
 }

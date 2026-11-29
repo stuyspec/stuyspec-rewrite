@@ -41,6 +41,7 @@ function Article(props: Props) {
     slug, // this is just the part of the link that comes right after ../article/
     created_at,
     article_type, //either "article", "crossword", "sudoku"
+    tags,
   } = props.article;
 
   const generateApproxReadingTime = () => {
@@ -92,6 +93,7 @@ function Article(props: Props) {
         )}
 
         <article id={styles.article}>
+          {tags != null && (<h4 id={styles.tags}>{tags}</h4>)}
           <p id={styles.section} className="discrete-link">
             <Link
               href={

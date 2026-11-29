@@ -117,3 +117,13 @@
 	font-style: italic;
 	font-family: var(--secondary-font);
 }
+
+#tags {
+	font-family: var(--secondary-font);
+	color: white;
+	background-color: var(--primary);
+	width: fit-content;
+	padding: 0.25rem 0.75rem;
+	border-radius: 1rem;
+	margin-top: 0.5rem;
+}
