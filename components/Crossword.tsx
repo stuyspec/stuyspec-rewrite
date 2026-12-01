@@ -110,7 +110,8 @@ function LimitingInputSettings({
           setSelected={setVol}
         ></Dropdown>
       </div>
-      <div className={styles["dropdown-container"]}
+      <div
+        className={styles["dropdown-container"]}
         style={{
           display: vol != -1 ? "inline-flex" : "none",
           width: "100%",
@@ -123,7 +124,8 @@ function LimitingInputSettings({
         ></Dropdown>
       </div>
       <div style={{ width: "100%" }}>
-        <button className={styles["confirm-button"]}
+        <button
+          className={styles["confirm-button"]}
           onClick={() => {
             if (vol != -1 && iss != -1) {
               changeVolume(vol);
@@ -478,7 +480,7 @@ function Crossword(props: { puzzle: ReceivedArticle }) {
           },
         );
         setPuzzleSolution(loadingPuzzleSolution);
-        // console.log(puzzleSolution);
+        console.log(puzzleSolution);
         setRowCount(loadingPuzzle.grid.height);
         setRowLength(loadingPuzzle.grid.width);
         setGrid(
@@ -859,6 +861,65 @@ function Crossword(props: { puzzle: ReceivedArticle }) {
     );
   }
 
+  /*
+    checks whether le cell can "see" the selected cell
+    keep in mind arrays start at 0 when inputting width
+  */
+  function checkCell(cell: number, width: number) {
+    if (vertical) {
+      // up
+      let currentCell = cell;
+      while (
+        puzzleSolution[currentCell] != undefined &&
+        puzzleSolution[currentCell] != "N/A"
+      ) {
+        if (currentCell == selectedCell) {
+          return true;
+        }
+        currentCell -= width;
+      }
+
+      // down
+      currentCell = cell;
+      while (
+        puzzleSolution[currentCell] != undefined &&
+        puzzleSolution[currentCell] != "N/A"
+      ) {
+        if (currentCell == selectedCell) {
+          return true;
+        }
+        currentCell += width;
+      }
+    } else {
+      // left
+      let currentCell = cell;
+      while (
+        Math.floor(currentCell / width) === Math.floor(cell / width) &&
+        puzzleSolution[currentCell] != "N/A" &&
+        puzzleSolution[currentCell] != undefined
+      ) {
+        if (currentCell == selectedCell) {
+          return true;
+        }
+        currentCell--;
+      }
+
+      // right
+      currentCell = cell;
+      while (
+        Math.floor(currentCell / width) === Math.floor(cell / width) &&
+        puzzleSolution[currentCell] != "N/A" &&
+        puzzleSolution[currentCell] != undefined
+      ) {
+        if (currentCell == selectedCell) {
+          return true;
+        }
+        currentCell++;
+      }
+    }
+    return false;
+  }
+
   return (
     <>
       <div
@@ -963,12 +1024,7 @@ function Crossword(props: { puzzle: ReceivedArticle }) {
                               ? "#2e2e2e"
                               : cellInputIndex === selectedCell
                                 ? "#4fe34f"
-                                : (vertical &&
-                                      cellInputIndex % rowLength ==
-                                        selectedCell % rowLength) ||
-                                    (!vertical &&
-                                      Math.floor(cellInputIndex / rowLength) ==
-                                        Math.floor(selectedCell / rowLength))
+                                : checkCell(cellInputIndex, rowLength)
                                   ? "#a6f2a6"
                                   : "white",
                         }}
