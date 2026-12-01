@@ -1,6 +1,6 @@
 # Double-container Dockerfile for separated build process.
 
-FROM node:18-alpine AS deps
+FROM node:22-alpine AS deps
 
 # libc is needed for deps
 RUN apk add --no-cache libc6-compat
@@ -13,7 +13,7 @@ RUN npm ci
 # END DEPS IMAGE
 
 # container to handle our Build
-FROM node:18-alpine AS BUILD_IMAGE
+FROM node:22-alpine AS BUILD_IMAGE
 
 # Set up our work directory again
 WORKDIR /app
@@ -29,7 +29,7 @@ RUN npm run build
 # END OF BUILD_IMAGE
 
 # This starts our application's run image - the final output of build.
-FROM node:18-alpine
+FROM node:22-alpine
 
 ENV NODE_ENV production
 
