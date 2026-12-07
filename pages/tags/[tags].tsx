@@ -1,4 +1,4 @@
-import { NextPageContext } from "next";
+import { GetServerSidePropsContext } from "next";
 import Head from "next/head";
 import MixedArticleDisplay from "../../components/MixedArticleDisplay";
 import { get_articles_by_query } from "../../db";
@@ -8,53 +8,57 @@ import { generateMetaTags } from "../../utils/generateMetaTags";
 
 interface Props {
     articles: ReceivedArticle[];
-    tags: string;
+    tag: string;
+    slug: string;
 }
 
 function Tags_Component(props: Props) {
-    const page_title = `${props.tags}`;
-    const tags_slug = String(props.tags ?? "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-    const meta_url = `https://stuyspec.com/tags/${tags_slug}`;
-    const meta_description = `${props.tags}`;
+    const meta_url = `https://stuyspec.com/tags/${props.slug}`;
     return (
         <>
-            <Head>
-                {generateMetaTags(page_title, meta_description, meta_url)}
+            <Head>{generateMetaTags(props.tag, props.tag, meta_url)}
+                
             </Head>
-
             <main id={styles.main}>
                 <div id={styles.title_bar}>
                     <h1>
-                        {props.tags}
+                        {props.tag}
                     </h1>
                 </div>
-                <MixedArticleDisplay
-                    articles={props.articles}
-                    display_department
-                />
+                <MixedArticleDisplay 
+                articles={props.articles} 
+                display_department
+                 />
             </main>
         </>
     );
-};
-const escapeRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-export async function getServerSideProps(context: NextPageContext) {
-    const tags = String(context.query.tags);
-    console.log(context.query);
-    let articles = await get_articles_by_query({ tags: { $regex: `^${escapeRegex(tags)}$`, $options: "i" } }, 75);
+}
+
+const escapeRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); // tedious way to have it return cleanly
+
+export async function getServerSideProps(context: GetServerSidePropsContext) {
+    const rawTag = String(context.params?.tags ?? ""); // actual tag
+    const slug = String(context.params?.tags ?? "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); // slugify the tag
+
+    if (rawTag !== slug) { return { redirect: { destination: `/tags/${slug}` } }; }
+
+    const words = slug.split("-").map(escapeRegex); // dissects the slug, escapes special chars
+    const sep = "[^a-zA-Z0-9]+"; // special chars thatll be filtered
+    const finalText = `^[^a-zA-Z0-9]*${words.join(sep)}[^a-zA-Z0-9]*$`; //puts tgth, regex derived from slug so db can find articles w that tag
+
+    let articles = await get_articles_by_query({ tags: { $regex: finalText, $options: "i" } }, 75);
     articles = JSON.parse(JSON.stringify(articles));
-    console.log(articles.length);
+
     if (articles.length > 0) {
-        return {
-            props: {
-                articles,
-                tags,
-            },
-        };
+        const tag = articles[0].tags.trim();
+        return { props: { 
+            articles, 
+            tag, 
+            slug } };
     } else {
         return {
-            notFound: true,
-            tags: articles[0].tags,
-        };
+             notFound: true
+             };
     }
 }
 

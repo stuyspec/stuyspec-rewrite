@@ -62,7 +62,7 @@ function Article(props: Props) {
 
   const isAdvertisingAllowed: boolean = section_id != 2 && section_id != 4; // forbid ads on Opinions and Humor as per charter
 
-  const tags_slug = tags.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); // make slug clean
+  const tags_slug = tags?.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); // make slug clean
 
   return (
     <div>
