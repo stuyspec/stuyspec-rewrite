@@ -1,11 +1,11 @@
-import { ObjectId } from "mongodb";
+import type { ObjectId } from "mongodb";
 
 export type mongoObjectId = ObjectId | string;
 export interface ReceivedArticle {
   _id: mongoObjectId;
   text: string;
   title: string;
-  slug: string;
+  slug: string | null;
   contributors: ReceivedStaff[];
   volume: number;
   issue: number;
@@ -19,6 +19,7 @@ export interface ReceivedArticle {
   rank: number | undefined;
   created_at: string | Date;
   article_type: string;
+  video_link: string | null;
 }
 
 export interface ReceivedStaff {

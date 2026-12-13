@@ -25,10 +25,18 @@ interface Props {
   show_ad: boolean; // temporary to not have the same banner ad on every article
 }
 
+function getVideoEmbed(link: string) {
+	// EX: https://www.youtube.com/watch?v=dQw4w9WgXcQ
+	let id = link.replace(/^https:\/\/www\.youtube\.com\/watch\?v=/, "");
+	let newLink = `https://youtube.com/embed/${id}`
+	console.log(newLink)
+	return(newLink)
+}
+
 function Article(props: Props) {
   const {
-    text,
-    title,
+    text, // empty for "crossword", "sudoku" (I think), and videos
+    title, 
     cover_image,
     section_id,
     volume,
@@ -40,7 +48,8 @@ function Article(props: Props) {
     summary,
     slug, // this is just the part of the link that comes right after ../article/
     created_at,
-    article_type, //either "article", "crossword", "sudoku"
+    article_type, //either "article", "crossword", "sudoku", or "video"
+    video_link,
   } = props.article;
 
   const generateApproxReadingTime = () => {
@@ -179,6 +188,16 @@ function Article(props: Props) {
               </div>
             </>
           )}
+
+          {article_type === "video" && video_link ? 
+              <div>
+                <iframe src={getVideoEmbed(video_link)}
+  									allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+									style={{aspectRatio: "1.5/1", maxWidth: "250px", maxHeight: "200px"}}>
+							</iframe>
+              </div> : <div></div>
+            }
+          
 
           {(article_type === "article" || !article_type) && (
             <div

@@ -49,7 +49,8 @@ function Article(props: Props) {
         {DepartmentsArray[props.section_id] === "games" ? (
           <Games />
         ) : DepartmentsArray[props.section_id] === "videos" ? (
-          <Videos />
+          <Videos
+            articles={props.articles} />
         ) : (
           <>
             <hgroup className={styles.departmentHeadingContainer}>
