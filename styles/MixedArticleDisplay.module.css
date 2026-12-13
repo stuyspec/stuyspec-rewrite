@@ -125,4 +125,9 @@
 	width: fit-content;
 	padding: 0.25rem 0.75rem;
 	border-radius: 1rem;
+	transition: all ease 150ms;
+}
+
+#tags:hover {
+	background-color: var(--medium-grey);
 }

@@ -64,3 +64,18 @@
 	font-style: italic;
 	font-family: var(--secondary-font);
 }
+
+#tags {
+	font-family: var(--secondary-font);
+	color: white;
+	background-color: var(--primary);
+	width: fit-content;
+	padding: 0.25rem 0.75rem;
+	margin-top: 5px;
+	border-radius: 1rem;
+	transition: all ease 150ms;
+}
+
+#tags:hover {
+	background-color: var(--medium-grey);
+}
