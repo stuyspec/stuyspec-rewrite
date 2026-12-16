@@ -70,6 +70,8 @@ function Article(props: Props) {
 
   const isAdvertisingAllowed: boolean = section_id != 2 && section_id != 4; // forbid ads on Opinions and Humor as per charter
 
+  video_link ? console.log(getVideoEmbed(video_link)) : console.log("video link error")
+
   return (
     <div>
       <Head>
@@ -189,17 +191,19 @@ function Article(props: Props) {
             </>
           )}
 
-          {article_type === "video" && video_link ? 
-              <div>
+
+          {article_type === "video" && video_link ?
+              <div style={{display: "flex", justifyContent: "center", paddingTop: "25px"}}>
                 <iframe src={getVideoEmbed(video_link)}
   									allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-									style={{aspectRatio: "1.5/1", maxWidth: "250px", maxHeight: "200px"}}>
-							</iframe>
-              </div> : <div></div>
+									style={{aspectRatio: "1.5/1", maxWidth: "500px", maxHeight: "350px"}}>
+							  </iframe>
+              </div>
+              : <div></div>
             }
           
 
-          {(article_type === "article" || !article_type) && (
+          {(article_type === "article" || !article_type || article_type === "video" && video_link) && (
             <div
               id={styles.content}
               dangerouslySetInnerHTML={{ __html: text }}
