@@ -82,17 +82,22 @@ const Sidebar = (props: {
         </li>
 
         <li className={styles.department}>
+          <Link href="/department/videos" onClick={autoClose}>
+            Videos
+          </Link>
+        </li>
+
+        <li className={styles.department}>
           <Link href="/about" onClick={autoClose}>
             About Us
           </Link>
         </li>
-        { /* UNCOMMENT BELOW DURING RECRUITMENTS 
+        {/* UNCOMMENT BELOW DURING RECRUITMENTS 
         <li className={styles.department}>
           <Link href="/about/recruitments" onClick={autoClose}>
             Recruitments
           </Link> 
-        </li> */
-        }
+        </li> */}
         <li id={styles.socialsBar}>
           <div id={styles.mediaButtons}>
             <Link href="https://open.spotify.com/show/1D0i5KdRFdMNNUwsKVfpYb">

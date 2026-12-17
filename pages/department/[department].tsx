@@ -10,6 +10,7 @@ import { NextPageContext } from "next";
 import styles from "../../styles/[department].module.css";
 import MixedArticleDisplay from "../../components/MixedArticleDisplay";
 import Games from "../../components/Games";
+import Videos from "../../components/Videos";
 import { generateMetaTags } from "../../utils/generateMetaTags";
 
 interface Props {
@@ -47,6 +48,9 @@ function Article(props: Props) {
       <main id={styles.main}>
         {DepartmentsArray[props.section_id] === "games" ? (
           <Games />
+        ) : DepartmentsArray[props.section_id] === "videos" ? (
+          <Videos
+            articles={props.articles} />
         ) : (
           <>
             <hgroup className={styles.departmentHeadingContainer}>
@@ -87,7 +91,11 @@ export async function getServerSideProps(context: NextPageContext) {
 
   let articles = await get_articles_by_department(department_param, 42);
   // the games page lists games rather than articles, so it can't 404 on having none
-  if (articles.length > 0 || department_param === "games") {
+  if (
+    articles.length > 0 ||
+    department_param === "games" ||
+    department_param === "videos"
+  ) {
     return {
       props: {
         articles: JSON.parse(JSON.stringify(articles)),

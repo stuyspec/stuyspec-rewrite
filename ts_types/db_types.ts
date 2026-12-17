@@ -1,11 +1,11 @@
-import { ObjectId } from "mongodb";
+import type { ObjectId } from "mongodb";
 
 export type mongoObjectId = ObjectId | string;
 export interface ReceivedArticle {
   _id: mongoObjectId;
   text: string;
   title: string;
-  slug: string;
+  slug: string | null;
   contributors: ReceivedStaff[];
   volume: number;
   issue: number;
@@ -19,6 +19,7 @@ export interface ReceivedArticle {
   rank: number | undefined;
   created_at: string | Date;
   article_type: string;
+  video_link: string | null;
 }
 
 export interface ReceivedStaff {
@@ -63,6 +64,7 @@ export interface ReceivedEditor {
     | "photos"
     | "art"
     | "games"
+    | "videos"
     | "faculty";
   position: "EIT" | "E" | "EIC";
 }
@@ -85,7 +87,8 @@ export interface ReceivedRecruitmentsArrayDisplay {
     | "science"
     | "photos"
     | "art"
-    | "games",
+    | "games"
+    | "videos",
   ][number];
   date: string;
   description: string;
@@ -100,6 +103,7 @@ export type Department =
   | "sports"
   | "ae"
   | "games"
+  | "videos"
   | "media"
   | "spec-plus";
 
@@ -114,6 +118,7 @@ export const DepartmentsArray = [
   "media",
   "spec-plus",
   "games",
+  "videos",
 ] as const;
 
 export const DepartmentsArrayDisplay = [
@@ -127,4 +132,5 @@ export const DepartmentsArrayDisplay = [
   "Media",
   "Spec+",
   "Games",
+  "Videos",
 ];

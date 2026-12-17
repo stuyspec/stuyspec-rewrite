@@ -170,6 +170,12 @@ const Navbar = () => {
       subsectionLinks: ["crossword", "sudoku"],
     },
     {
+      name: "Videos",
+      mainLink: "videos",
+      subsectionTitles: null,
+      subsectionLinks: null,
+    },
+    {
       name: "About Us",
       mainLink: "about",
       subsectionTitles: [
@@ -442,8 +448,14 @@ const Navbar = () => {
                   <Link href="/department/games">Games</Link>
                 </span>
                 <span
-                  className={department === "about" ? styles.active : ""}
+                  className={department === "videos" ? styles.active : ""}
                   onMouseEnter={() => showSectionAndPiece(8)}
+                >
+                  <Link href="/department/videos">Videos</Link>
+                </span>
+                <span
+                  className={department === "about" ? styles.active : ""}
+                  onMouseEnter={() => showSectionAndPiece(9)}
                 >
                   <Link href="/about">About Us</Link>
                 </span>
@@ -457,16 +469,14 @@ const Navbar = () => {
                   // SPEC+ SHOULD NOT COME BACK ON THE NAVBAR. IT SHOULD
                   // STAY IN THE FOOTER.
                 }
-                {
-                  /* UNCOMMENT BELOW DURING RECRUITMENTS
+                {/* UNCOMMENT BELOW DURING RECRUITMENTS
                   <span
                     className={
                       department === "recruitments" ? styles.active : ""
                     }
                   >
                     </div><Link href="/about/recruitments">Recruitments</Link>
-                  </span> */
-                }
+                  </span> */}
               </div>
               <div
                 className={styles.expanded_section}
@@ -486,8 +496,7 @@ const Navbar = () => {
           <div id={styles.nav_parent_content_border}></div>
         </div>
       </div>
-      {
-        /* RECRUITMENTS BANNER ONLY ACTIVE DURING RECRUITMENT PERIOD! REMEMBER FOR SIDEBAR AS WELL
+      {/* RECRUITMENTS BANNER ONLY ACTIVE DURING RECRUITMENT PERIOD! REMEMBER FOR SIDEBAR AS WELL
         <div id={styles.recruitments_banner}>
           <Link id={styles.recruitments_banner_link} href="/about/recruitments">
             Fall 2026 Recruitments are open!
@@ -502,8 +511,7 @@ const Navbar = () => {
             ✖
           </button>
         </div>
-        */
-      }
+        */}
     </>
   );
 };
