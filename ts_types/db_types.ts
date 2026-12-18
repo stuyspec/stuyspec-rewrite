@@ -19,6 +19,7 @@ export interface ReceivedArticle {
   rank: number | undefined;
   created_at: string | Date;
   article_type: string;
+  tags: string;
 }
 
 export interface ReceivedStaff {

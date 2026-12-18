@@ -11,6 +11,7 @@ import generate_contributors_jsx from "./GenerateContributorsJSX";
 export default function ListArticleDisplay(props: {
 	articles: ReceivedArticle[];
 }) {
+	const tags_slug = String(props.articles[0]?.tags).trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); // make slug clean
 	return (
 		<section id={styles.list_view}>
 			{props.articles.map((article) => (
@@ -73,6 +74,8 @@ export default function ListArticleDisplay(props: {
     								</span>
   								) : <span id={styles.month_year}>{article.volume + 1909}{"-"}{article.volume + 1910}</span>; // if ISOdate does not exist
 							})()}
+							{article.tags != null && (<p id={styles.tags}><a href={`/tags/${tags_slug}`}>
+          					{article.tags}</a></p>)}
 						</div>
 
 						{article.cover_image ? (
